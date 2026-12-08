@@ -6,6 +6,16 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ---
 
+## 2026-12-08 — `Credential/v2.0`: `@context` no longer required in the W3C VC branch
+
+**Classification:** Minor (backward-compatible). The schema accepts everything it accepted before.
+
+### Changed
+
+- `Credential/v2.0`: the W3C Verifiable Credential branch of the `oneOf` now requires only `type`. The ONIX adapter removes `@context` and `@type` from an object before validating it, so every credential built on `Credential/v2.0` failed with `property "@context" is missing`. `type` alone still separates the two branches: `Document` has no `type` property and does not allow additional properties. See issue #77.
+
+---
+
 ## 2026-11-12 — Logistics schema packs moved to `beckn/logistics`
 
 **Classification:** Major for this repository (schemas removed). No change for consumers of the published URLs.
