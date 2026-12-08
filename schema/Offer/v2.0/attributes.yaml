@@ -85,8 +85,6 @@ components:
           $ref: https://schema.nfh.global/Attributes/v2.0/attributes.yaml#/components/schemas/Attributes
           description: Attribute Pack attachment (pricing models, discounts, rail terms, etc.)
       required:
-      - '@context'
-      - '@type'
       - beckn:id
       - beckn:descriptor
       - beckn:provider

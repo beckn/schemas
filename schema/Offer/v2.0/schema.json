@@ -103,8 +103,6 @@
     }
   },
   "required": [
-    "@context",
-    "@type",
     "beckn:id",
     "beckn:descriptor",
     "beckn:provider",

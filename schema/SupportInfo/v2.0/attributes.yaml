@@ -60,9 +60,6 @@ components:
             - WHATSAPP
             - IN_APP
             - OTHER
-      required:
-      - '@context'
-      - '@type'
       additionalProperties: false
       x-jsonld:
         '@type': schema:ContactPoint

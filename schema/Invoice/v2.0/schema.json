@@ -76,8 +76,6 @@
     }
   },
   "required": [
-    "@context",
-    "@type",
     "beckn:id",
     "beckn:number",
     "beckn:issueDate",

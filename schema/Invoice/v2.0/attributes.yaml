@@ -66,8 +66,6 @@ components:
           $ref: https://schema.nfh.global/Attributes/v2.0/attributes.yaml#/components/schemas/Attributes
           description: Attribute Pack for tax regime (e.g., GST/VAT), e-invoice refs, legal boilerplate, etc.
       required:
-      - '@context'
-      - '@type'
       - beckn:id
       - beckn:number
       - beckn:issueDate

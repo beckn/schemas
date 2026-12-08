@@ -44,6 +44,3 @@ components:
         submission_id:
           type: string
           format: uuid
-      required:
-      - '@context'
-      - '@type'

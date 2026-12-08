@@ -44,9 +44,5 @@
       "type": "string",
       "format": "uuid"
     }
-  },
-  "required": [
-    "@context",
-    "@type"
-  ]
+  }
 }
