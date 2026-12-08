@@ -15,7 +15,7 @@ Schema definition for CategoryCode in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@type` | yes | string | Type of the category code |
+| `@type` | no | string | Type of the category code |
 | `schema:codeValue` | yes | string | Category code value |
 | `schema:name` | no | string | Category name |
 | `schema:description` | no | string | Category description |

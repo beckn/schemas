@@ -54,8 +54,6 @@ components:
           format: date-time
           description: ISO 8601 expiry timestamp for the tracking handle.
       required:
-      - '@context'
-      - '@type'
       - tl_method
       - url
       - trackingStatus

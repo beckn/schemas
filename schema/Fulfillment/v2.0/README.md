@@ -15,8 +15,8 @@ Schema definition for Fulfillment in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | - |
-| `@type` | yes | string | - |
+| `@context` | no | string | - |
+| `@type` | no | string | - |
 | `beckn:id` | no | string | Fulfillment identifier |
 | `beckn:fulfillmentStatus` | no | string | Fulfillment status code (e.g., OutForDelivery, ReadyForPickup, Confirmed) |
 | `beckn:mode` | yes | string | DELIVERY    → last-mile / parcel logistics PICKUP      → customer collects from a place RESERVATION → entitlement/booking is fulfilled (tickets, seats, appointments) DIGITAL     → digital good / license access  |

@@ -15,6 +15,6 @@ Schema definition for Rating in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@type` | yes | string | Type of the rating |
+| `@type` | no | string | Type of the rating |
 | `beckn:ratingValue` | no | number | Rating value (0-5) |
 | `beckn:ratingCount` | no | integer | Number of ratings |

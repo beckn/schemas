@@ -35,6 +35,4 @@ components:
           minimum: 0
           maximum: 5
           example: 4.8
-      required:
-      - '@type'
       additionalProperties: false

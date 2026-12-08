@@ -15,8 +15,8 @@ Describes a form
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | - |
-| `@type` | yes | string | - |
+| `@context` | no | string | - |
+| `@type` | no | string | - |
 | `url` | no | string | The URL from where the form can be fetched. The content fetched from the url must be processed as per the mime_type specified in this object. Once fetched, the rendering platform can choosed to render the form as-is as an embeddable element; or process it further to blend with the theme of the application. In case the interface is non-visual, the the render can process the form data and reproduce it as per the standard specified in the form. |
 | `data` | no | object | The form submission data |
 | `mime_type` | no | string | This field indicates the nature and format of the form received by querying the url. MIME types are defined and standardized in IETF's RFC 6838. |

@@ -35,5 +35,4 @@ components:
           description: Category description
           example: Electronic devices and equipment
       required:
-      - '@type'
       - schema:codeValue

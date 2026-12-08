@@ -31,7 +31,6 @@
     }
   },
   "required": [
-    "@type",
     "schema:codeValue"
   ]
 }

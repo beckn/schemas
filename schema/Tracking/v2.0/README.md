@@ -15,8 +15,8 @@ Non-streaming tracking handle per legacy semantics (url/transport/status).
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | - |
-| `@type` | yes | string | - |
+| `@context` | no | string | - |
+| `@type` | no | string | - |
 | `tl_method` | yes | string | Transport/method used to access the tracking handle. |
 | `url` | yes | string | Link/handle to off-network tracking UI or endpoint. |
 | `trackingStatus` | yes | string | - |

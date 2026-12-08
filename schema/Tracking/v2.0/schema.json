@@ -51,8 +51,6 @@
     }
   },
   "required": [
-    "@context",
-    "@type",
     "tl_method",
     "url",
     "trackingStatus"

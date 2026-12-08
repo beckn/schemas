@@ -60,8 +60,6 @@
     }
   },
   "required": [
-    "@context",
-    "@type",
     "beckn:mode"
   ],
   "additionalProperties": false

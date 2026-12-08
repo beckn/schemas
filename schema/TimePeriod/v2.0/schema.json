@@ -36,9 +36,6 @@
       "example": "22:00:00"
     }
   },
-  "required": [
-    "@type"
-  ],
   "anyOf": [
     {
       "required": [

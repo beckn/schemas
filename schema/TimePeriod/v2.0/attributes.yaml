@@ -40,8 +40,6 @@ components:
           format: time
           description: End time of the time period
           example: '22:00:00'
-      required:
-      - '@type'
       anyOf:
       - required:
         - schema:startDate

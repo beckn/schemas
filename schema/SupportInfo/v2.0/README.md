@@ -15,8 +15,8 @@ Canonical support contact for an entity, mapped to schema.org ContactPoint.
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | - |
-| `@type` | yes | string | - |
+| `@context` | no | string | - |
+| `@type` | no | string | - |
 | `name` | no | string | Name of the support organization or contact. |
 | `phone` | no | string | Telephone number. |
 | `email` | no | string | Support email address. |

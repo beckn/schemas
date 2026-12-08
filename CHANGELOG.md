@@ -6,6 +6,26 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ---
 
+## 2026-12-08 — v2.0 schemas no longer require `@context` or `@type`
+
+**Classification:** Fix, made in place to published v2.0 directories (no new directories, no version number changes). Nothing that validated before is rejected.
+
+Found by loading all 441 published `attributes.yaml` files on schema.nfh.global the way the ONIX adapter's extended-schema validation does.
+
+### Fixed
+
+- `Catalog`, `Form`, `Fulfillment`, `Invoice`, `Item`, `Offer`, `RatingInput`, `SupportInfo` and `Tracking` v2.0 no longer require `@context` or `@type`; `CategoryCode`, `Descriptor`, `DisplayedRating`, `Rating` and `TimePeriod` v2.0 no longer require `@type`. Changed in `attributes.yaml` and `schema.json`; the properties themselves are unchanged. The adapter removes both keys from an object before validating it, so objects of these types could never pass there. Their v2.1 versions, where one exists, require neither (`DisplayedRating` has no v2.1). Where the `required` list became empty the key is removed; `Form` and `SupportInfo` v2.1 keep `required: []`, which means the same.
+
+### Newly accepted
+
+- Objects of these fourteen types without `@context` or `@type`, where a validator does not remove the keys first.
+
+### Not changed here
+
+- `CodedValue/v2.1` still requires both: its `@context` names a coding authority, not a schema pack, so it needs an adapter fix (beckn/beckn-onix#974).
+
+---
+
 ## 2026-12-08 — Refs to removed classes fixed so eight v2.0 schemas load (#56)
 
 **Classification:** Fix, made in place to eight published v2.0 directories and `CodedValue/v2.1` (not Minor; no new directories). These files referenced classes that were removed (`BecknAction`, `BecknEndpoint`, `ContactHandle`, `DistributionChannel` in 267461ea; `RetailCoreItem` in 390277e3), so they returned 404 when resolved and could not be loaded by any tool, including the ONIX adapter.

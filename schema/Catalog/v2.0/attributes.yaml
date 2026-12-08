@@ -61,8 +61,6 @@ components:
           items:
             $ref: https://schema.nfh.global/Offer/v2.1/attributes.yaml#/components/schemas/Offer
       required:
-      - '@context'
-      - '@type'
       - beckn:id
       - beckn:descriptor
       - beckn:bppId

@@ -33,5 +33,3 @@ components:
           minimum: 0
           description: Number of ratings
           example: 1250
-      required:
-      - '@type'

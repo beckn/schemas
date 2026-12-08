@@ -31,8 +31,5 @@
       "example": 4.8
     }
   },
-  "required": [
-    "@type"
-  ],
   "additionalProperties": false
 }

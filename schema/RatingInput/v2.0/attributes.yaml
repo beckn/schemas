@@ -60,8 +60,6 @@ components:
               items:
                 type: string
       required:
-      - '@context'
-      - '@type'
       - id
       - ratingValue
       additionalProperties: false
