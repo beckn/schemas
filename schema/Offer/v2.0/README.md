@@ -15,8 +15,8 @@ Schema definition for Offer in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | - |
-| `@type` | yes | string | - |
+| `@context` | no | string | - |
+| `@type` | no | string | - |
 | `beckn:id` | yes | string | Unique id for this offer |
 | `beckn:descriptor` | yes | $ref: https://schema.nfh.global/Descriptor/v2.1/attributes.yaml#/components/schemas/Descriptor | - |
 | `beckn:provider` | yes | $ref: https://schema.nfh.global/Provider/v2.1/attributes.yaml#/components/schemas/Provider | Seller / provider of this offer |

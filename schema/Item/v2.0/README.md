@@ -15,8 +15,8 @@ Schema definition for Item in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | JSON-LD context URI for the core Item schema |
-| `@type` | yes | string | Type of the core item |
+| `@context` | no | string | JSON-LD context URI for the core Item schema |
+| `@type` | no | string | Type of the core item |
 | `beckn:id` | yes | string | Unique identifier for the item |
 | `beckn:descriptor` | yes | $ref: https://schema.nfh.global/Descriptor/v2.1/attributes.yaml#/components/schemas/Descriptor | - |
 | `beckn:category` | no | $ref: https://schema.nfh.global/CategoryCode/v2.1/attributes.yaml#/components/schemas/CategoryCode | - |

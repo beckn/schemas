@@ -15,8 +15,8 @@ Schema definition for RatingInput in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | - |
-| `@type` | yes | string | - |
+| `@context` | no | string | - |
+| `@type` | no | string | - |
 | `id` | yes | string | Target entity ID being rated (order/item/fulfillment/provider/agent). |
 | `ratingValue` | yes | number | Numeric rating value (legacy usually 1–5). |
 | `bestRating` | no | number | Maximum of the rating scale (default 5 if omitted). |

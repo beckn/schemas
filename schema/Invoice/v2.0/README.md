@@ -15,8 +15,8 @@ Schema definition for Invoice in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@context` | yes | string | - |
-| `@type` | yes | string | - |
+| `@context` | no | string | - |
+| `@type` | no | string | - |
 | `beckn:id` | yes | string | Stable invoice identifier (system id) |
 | `beckn:number` | yes | string | Human-visible invoice number |
 | `beckn:issueDate` | yes | string | - |

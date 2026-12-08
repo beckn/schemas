@@ -15,7 +15,7 @@ Schema definition for Descriptor in the Beckn Protocol
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@type` | yes | string | Type of the descriptor |
+| `@type` | no | string | Type of the descriptor |
 | `schema:name` | no | string | Name of the item |
 | `beckn:shortDesc` | no | string | Short description of the item |
 | `beckn:longDesc` | no | string | Detailed description of the item |

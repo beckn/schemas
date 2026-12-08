@@ -15,6 +15,6 @@ Schema definition for DisplayedRating in the Beckn Protocol v2.0.1
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@type` | yes | string | Type of the rating |
+| `@type` | no | string | Type of the rating |
 | `ratingCount` | no | integer | Number of ratings |
 | `ratingValue` | no | number | Rating value (0-5) |

@@ -15,7 +15,7 @@ Time window with date-time precision for availability/validity
 
 | Property | Required | Type | Description |
 |---|---|---|---|
-| `@type` | yes | string | JSON-LD type for a date-time period |
+| `@type` | no | string | JSON-LD type for a date-time period |
 | `schema:startDate` | no | string | Start instant (inclusive) |
 | `schema:endDate` | no | string | End instant (exclusive or inclusive per domain semantics) |
 | `schema:startTime` | no | string | Start time of the time period |
