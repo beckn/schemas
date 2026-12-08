@@ -6,6 +6,26 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ---
 
+## 2026-12-08 — v2.0 schemas no longer require `@context` or `@type`
+
+**Classification:** Fix, made in place to published v2.0 directories (no new directories, no version number changes). Nothing that validated before is rejected.
+
+Found by loading all 441 published `attributes.yaml` files on schema.nfh.global the way the ONIX adapter's extended-schema validation does.
+
+### Fixed
+
+- `Catalog`, `Form`, `Fulfillment`, `Invoice`, `Item`, `Offer`, `RatingInput`, `SupportInfo` and `Tracking` v2.0 no longer require `@context` or `@type`; `CategoryCode`, `Descriptor`, `DisplayedRating`, `Rating` and `TimePeriod` v2.0 no longer require `@type`. Changed in `attributes.yaml` and `schema.json`; the properties themselves are unchanged. The adapter removes both keys from an object before validating it, so objects of these types could never pass there. Their v2.1 versions already require neither.
+
+### Newly accepted
+
+- Objects of these fourteen types without `@context` or `@type`, where a validator does not remove the keys first.
+
+### Not changed here
+
+- `CodedValue/v2.1` still requires both: its `@context` names a coding authority, not a schema pack, so it needs an adapter fix (beckn/beckn-onix#974).
+
+---
+
 ## 2026-12-08 — `Credential/v2.0`: `@context` no longer required in the W3C VC branch
 
 **Classification:** Fix, made in place to `Credential/v2.0` (not Minor; no new `v2.1/` directory). No schema term, property or version number changes.
