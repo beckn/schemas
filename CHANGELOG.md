@@ -6,17 +6,20 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ---
 
-## [Unreleased]
+## 2026-12-08 — Refs to removed classes fixed so eight v2.0 schemas load (#56)
+
+**Classification:** Patch, made in place to published v2.0 directories. These files referenced classes that were removed (`BecknAction`, `BecknEndpoint`, `ContactHandle`, `DistributionChannel` in 267461ea; `RetailCoreItem` in 390277e3), so they returned 404 when resolved and could not be loaded by any tool, including the ONIX adapter.
 
 ### Fixed
 
-- `CallbackAction`, `RequestAction` (Patch): Removed broken `$ref` pointers to non-existent `BecknAction` schema; declared directly as deprecated objects.
-- `TransactionEndpoint` (Patch): Removed invalid `allOf` inheritance pointing to non-existent `BecknEndpoint` schema; defined directly as endpoint enum.
-- `LineageEntry` (Patch): Fixed `action` property `$ref` to point to `TransactionEndpoint` instead of non-existent `BecknEndpoint`.
-- `GroceryItem`, `HomeAndKitchenItem` (Patch): Removed invalid `allOf` inheritance pointing to non-existent `RetailCoreItem` schema; defined directly as objects.
-- `SalesOfferPackage` (Patch): Fixed `distributions` property `$ref` to point to `CommunicationChannel` instead of non-existent `DistributionChannel`.
-- `SafetyPolicy` (Patch): Fixed `emergencyContact` property `$ref` to point to `Contact` instead of non-existent `ContactHandle`.
-- `CodedValue` (Patch): Added missing `schema.json` for v2.1 resolving `$ref` pointers from `CourseResourceAttributes`.
+- `CallbackAction`, `RequestAction`: removed the `$ref` to the removed `BecknAction`; declared directly as deprecated objects.
+- `TransactionEndpoint`: removed the `allOf` member pointing at the removed `BecknEndpoint`; defined directly as the endpoint enum.
+- `LineageEntry`: `action` now references `TransactionEndpoint` instead of the removed `BecknEndpoint`.
+- `GroceryItem`, `HomeAndKitchenItem`: removed the `allOf` member pointing at the removed `RetailCoreItem`; defined directly as objects. Retail now lives in [beckn/local-retail](https://github.com/beckn/local-retail) (`GroceryResource/v2.1`, `HomeAndKitchenResource/v2.1`).
+- `SafetyPolicy.emergencyContact` and `SalesOfferPackage.distributions`: the removed `ContactHandle` and `DistributionChannel` were empty objects, so these fields are now `type: object`. They are not pointed at `Contact` (moved to beckn/logistics on 2026-11-12; no schema here references the logistics packs) or `CommunicationChannel` (a support/communication channel, not a sales distribution channel).
+- `CodedValue/v2.1`: added the missing `schema.json`, which `CourseResourceAttributes` references.
+
+Contributed by @AbhiPra24 (#73); maintainer changes to `SafetyPolicy`, `SalesOfferPackage` and this entry.
 
 ---
 

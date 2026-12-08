@@ -16,7 +16,7 @@ A combination of one or more fare products bundled for sale through a specific d
 | Property | Required | Type | Description |
 |---|---|---|---|
 | `fareProducts` | no | $ref: https://schema.nfh.global/FareProduct/v2.0/attributes.yaml#/components/schemas/FareProduct | Fare products included in this sales package |
-| `distributions` | no | $ref: https://schema.nfh.global/CommunicationChannel/v2.0/attributes.yaml#/components/schemas/CommunicationChannel | Channels through which this package can be purchased |
+| `distributions` | no | object | Channels through which this package can be purchased |
 | `conditionsOfTravel` | no | string | Conditions applying to the use of this package |
 | `id` | no | string | Unique identifier for the offer |
 | `descriptor` | no | $ref: https://schema.nfh.global/core/v2.0/Descriptor/attributes.yaml#components/schemas/Descriptor | Human-readable description of the offer |
