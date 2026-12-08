@@ -8,7 +8,11 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ## 2026-12-08 — Refs to removed classes fixed so eight v2.0 schemas load (#56)
 
-**Classification:** Patch, made in place to published v2.0 directories. These files referenced classes that were removed (`BecknAction`, `BecknEndpoint`, `ContactHandle`, `DistributionChannel` in 267461ea; `RetailCoreItem` in 390277e3), so they returned 404 when resolved and could not be loaded by any tool, including the ONIX adapter.
+**Classification:** Fix, made in place to eight published v2.0 directories and `CodedValue/v2.1` (not Minor; no new directories). These files referenced classes that were removed (`BecknAction`, `BecknEndpoint`, `ContactHandle`, `DistributionChannel` in 267461ea; `RetailCoreItem` in 390277e3), so they returned 404 when resolved and could not be loaded by any tool, including the ONIX adapter.
+
+Why in place: consumers reference these URLs, so a new directory would leave them returning 404.
+
+Newly accepted: `TransactionEndpoint` and `LineageEntry.action` now accept `beckn/catalog/publish` and `beckn/catalog/on_publish`, which the removed `BecknEndpoint` did not list. Both are actions in the `core-v2.0.0-lts` specification.
 
 ### Fixed
 

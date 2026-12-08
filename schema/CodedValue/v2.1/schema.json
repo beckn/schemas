@@ -28,6 +28,5 @@
       "type": "string",
       "description": "Optional human-readable label for the code as defined by the authority. Informational only \u2014 do not use for filtering or matching; use `code`. Examples: \"Nashik\", \"Kiambu\", \"Greater Bengaluru\"."
     }
-  },
-  "additionalProperties": false
+  }
 }
