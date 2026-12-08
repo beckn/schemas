@@ -14,7 +14,7 @@ Found by loading all 441 published `attributes.yaml` files on schema.nfh.global 
 
 ### Fixed
 
-- `Catalog`, `Form`, `Fulfillment`, `Invoice`, `Item`, `Offer`, `RatingInput`, `SupportInfo` and `Tracking` v2.0 no longer require `@context` or `@type`; `CategoryCode`, `Descriptor`, `DisplayedRating`, `Rating` and `TimePeriod` v2.0 no longer require `@type`. Changed in `attributes.yaml` and `schema.json`; the properties themselves are unchanged. The adapter removes both keys from an object before validating it, so objects of these types could never pass there. Their v2.1 versions already require neither.
+- `Catalog`, `Form`, `Fulfillment`, `Invoice`, `Item`, `Offer`, `RatingInput`, `SupportInfo` and `Tracking` v2.0 no longer require `@context` or `@type`; `CategoryCode`, `Descriptor`, `DisplayedRating`, `Rating` and `TimePeriod` v2.0 no longer require `@type`. Changed in `attributes.yaml` and `schema.json`; the properties themselves are unchanged. The adapter removes both keys from an object before validating it, so objects of these types could never pass there. Their v2.1 versions, where one exists, require neither (`DisplayedRating` has no v2.1). Where the `required` list became empty the key is removed; `Form` and `SupportInfo` v2.1 keep `required: []`, which means the same.
 
 ### Newly accepted
 
