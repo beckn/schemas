@@ -6,6 +6,27 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ---
 
+## 2026-12-08 — Refs to removed classes fixed so eight v2.0 schemas load (#56)
+
+**Classification:** Fix, made in place to eight published v2.0 directories and `CodedValue/v2.1` (not Minor; no new directories). These files referenced classes that were removed (`BecknAction`, `BecknEndpoint`, `ContactHandle`, `DistributionChannel` in 267461ea; `RetailCoreItem` in 390277e3), so they returned 404 when resolved and could not be loaded by any tool, including the ONIX adapter.
+
+Why in place: consumers reference these URLs, so a new directory would leave them returning 404.
+
+Newly accepted: `TransactionEndpoint` and `LineageEntry.action` now accept `beckn/catalog/publish` and `beckn/catalog/on_publish`, which the removed `BecknEndpoint` did not list. Both are actions in the `core-v2.0.0-lts` specification.
+
+### Fixed
+
+- `CallbackAction`, `RequestAction`: removed the `$ref` to the removed `BecknAction`; declared directly as deprecated objects.
+- `TransactionEndpoint`: removed the `allOf` member pointing at the removed `BecknEndpoint`; defined directly as the endpoint enum.
+- `LineageEntry`: `action` now references `TransactionEndpoint` instead of the removed `BecknEndpoint`.
+- `GroceryItem`, `HomeAndKitchenItem`: removed the `allOf` member pointing at the removed `RetailCoreItem`; defined directly as objects. Retail now lives in [beckn/local-retail](https://github.com/beckn/local-retail) (`GroceryResource/v2.1`, `HomeAndKitchenResource/v2.1`).
+- `SafetyPolicy.emergencyContact` and `SalesOfferPackage.distributions`: the removed `ContactHandle` and `DistributionChannel` were empty objects, so these fields are now `type: object`. They are not pointed at `Contact` (moved to beckn/logistics on 2026-11-12; no schema here references the logistics packs) or `CommunicationChannel` (a support/communication channel, not a sales distribution channel).
+- `CodedValue/v2.1`: added the missing `schema.json`, which `CourseResourceAttributes` references.
+
+Contributed by @AbhiPra24 (#73); maintainer changes to `SafetyPolicy`, `SalesOfferPackage` and this entry.
+
+---
+
 ## 2026-12-08 — `Credential/v2.0`: `@context` no longer required in the W3C VC branch
 
 **Classification:** Fix, made in place to `Credential/v2.0` (not Minor; no new `v2.1/` directory). No schema term, property or version number changes.

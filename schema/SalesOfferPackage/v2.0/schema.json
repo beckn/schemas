@@ -12,7 +12,7 @@
     },
     "distributions": {
       "description": "Channels through which this package can be purchased",
-      "$ref": "https://schema.nfh.global/DistributionChannel/v2.0/schema.json"
+      "type": "object"
     },
     "conditionsOfTravel": {
       "description": "Conditions applying to the use of this package",
