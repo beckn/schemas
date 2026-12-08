@@ -20,6 +20,41 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ---
 
+## 2026-12-08 — `Credential/v2.0`: `@context` no longer required in the W3C VC branch
+
+**Classification:** Fix, made in place to `Credential/v2.0` (not Minor; no new `v2.1/` directory). No schema term, property or version number changes.
+
+Why in place: `EnergyCredential/v2.0` and the credential packs built on it reference `Credential/v2.0` by URL, so a new directory would change nothing for them. The earlier `oneOf` fix (bac455ca) was also made in place.
+
+### Fixed
+
+- `Credential/v2.0` (`attributes.yaml`): the W3C Verifiable Credential branch of the `oneOf` now requires only `type`. The ONIX adapter's extended-schema path removes the top-level `@context` and `@type` from an object before validating it, so a credential built on `Credential/v2.0` that the adapter validated this way failed with `property "@context" is missing`. See issue #77.
+- In `attributes.yaml`, `type` alone still separates the two branches: `Document` has no `type` property and does not allow additional properties. `schema.json` is not changed here; its VC branch already has no `required` list.
+
+### Newly accepted
+
+- A VC-shaped object with `type` and without `@context`.
+- A Document-like object that carries a `type`: it now matches the VC branch.
+
+Nothing that validated before is rejected.
+
+---
+
+## 2026-11-12 — Logistics schema packs moved to `beckn/logistics`
+
+**Classification:** Major for this repository (schemas removed). No change for consumers of the published URLs.
+
+### Removed
+
+The 26 logistics schema packs now live in [beckn/logistics](https://github.com/beckn/logistics/tree/main/schema) and are published from there. Their URLs on `https://schema.nfh.global/<Name>/v2.0/` are unchanged.
+
+- `Carrier`, `Consignment`, `Contact`, `Courier`, `DeliverySlot`, `Hub`, `Logistics`, `Package`, `Proof`, `ReturnPolicy`, `Shipment`, `TrackingUpdate`, `Waypoint`
+- `LogisticsAlert`, `LogisticsCancellationPolicy`, `LogisticsDriver`, `LogisticsFare`, `LogisticsFareBreakup`, `LogisticsFeedback`, `LogisticsOperator`, `LogisticsPlace`, `LogisticsRating`, `LogisticsReceipt`, `LogisticsRoute`, `LogisticsSupportCase`, `LogisticsVehicle`
+
+No schema that remains in this repository references any of them. See issue #29.
+
+---
+
 ## [v2.0.0] — 2026-02-23
 
 **Initial release of the Beckn Protocol Core Schema v2.0.**
