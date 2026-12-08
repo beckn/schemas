@@ -12,7 +12,7 @@
     },
     "emergencyContact": {
       "description": "Emergency contact handle for safety incidents",
-      "$ref": "https://schema.nfh.global/ContactHandle/v2.0/schema.json"
+      "type": "object"
     },
     "insuranceCoverage": {
       "description": "Description of insurance coverage under this policy",
