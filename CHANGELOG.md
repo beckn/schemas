@@ -6,6 +6,22 @@ This changelog follows the format: **Added**, **Changed**, **Deprecated**, **Rem
 
 ---
 
+## 2026-12-12 — `Credential/v2.0/schema.json`: require `type` in the W3C VC branch (#78)
+
+**Classification:** Fix, made in place to `Credential/v2.0` (not Minor; no new `v2.1/` directory). No schema term, property or version number changes.
+
+The `attributes.yaml` counterpart was fixed on 2026-12-08; this entry applies the same fix to `schema.json`, which consumers such as `Person/v2.0/schema.json` and `Organization/v2.0/schema.json` reference.
+
+### Fixed
+
+- `Credential/v2.0` (`schema.json`): the W3C Verifiable Credential branch of the `oneOf` now requires `type`, matching `attributes.yaml` after #77. The branch previously accepted any object, so a `Document` matched both branches and a JSON Schema validator reported it as valid against more than one schema in `oneOf`.
+
+### Newly rejected
+
+- A bare object with no `type` no longer matches the W3C VC branch. The branch is opaque, but every W3C Verifiable Credential carries `type`, so this does not reject a real credential. Objects that matched only the `Document` branch are unaffected.
+
+---
+
 ## 2026-12-08 — v2.0 schemas no longer require `@context` or `@type`
 
 **Classification:** Fix, made in place to published v2.0 directories (no new directories, no version number changes). Nothing that validated before is rejected.
